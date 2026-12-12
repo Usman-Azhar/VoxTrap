@@ -9,3 +9,10 @@ __pycache__/
 .venv/
 whisper.cpp/
 build/
+.idea/
+android/.gradle/
+android/**/build/
+android/local.properties
+*.iml
+*.apk
+*.aab

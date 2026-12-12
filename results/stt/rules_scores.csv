@@ -1,10 +1,13 @@
 ﻿model,clip,score,level,expected,verdict,rules,wer,seconds,rtf,transcript
-base,ver1,2,SUSPICIOUS,,,S01,,1.7,0.25,امسی اپنا اوٹی بیدا دی جلی
-base,Ver2,4,SCAM,,,S01 L01,,2.02,0.36,ایسام لیکن نا بگ سے بہت کر رہا ہوں. مجھے اپنے اوٹی بھی بتا دے.
-base,Ver3,2,SUSPICIOUS,,,S01,,1.58,0.22,Hello I am calling from your bank. Please tell me the OTP code you just received.
-roman-small,ver1,8,SCAM,,,S01 P14 L01 L06,,5.23,0.78,"Asalam lekoom sirf main bank se baat kar rahi hoon, aap mujhe apna OAT bhi bata di jaldi"
-roman-small,Ver2,8,SCAM,,,S01 P14 L01 L06,,4.78,0.86,"Asamlaikum, main bank se baat kar raha hoon, mujhe apna OTP bhi bata de"
-roman-small,Ver3,0,SAFE,,,,,10.55,1.46,hao am kalli ke bank ke liye te lene mein ad b code yu jis qeemat
-small-q5_1,ver1,8,SCAM,,,S01 P14 L01 L06,,5.63,0.84,اسلام علیکم سر میں بنگ سے بات کر رہی ہوں آپ مجھے اپنا اوٹی بھی بتا دے جلدی
-small-q5_1,Ver2,8,SCAM,,,S01 P14 L01 L06,,5.74,1.03,اسلام علیکم میں بینگ سے بات کر رہا ہوں مجھے اپنے اوٹی بھی بتا دے
-small-q5_1,Ver3,0,SAFE,,,,,13.11,1.81,ہمارے بیٹے میں بیٹے میں کہا ہوں کہ اپنے بیٹے میں کہا ہوں کہ اپنے اپنے اپنے اپنے بیٹے میں کہا ہوں
+base,clip1,0,SAFE,,,,,12.52,0.37,ایک بیٹھا ایسا
+base,clip2,0,SAFE,,,,,12.77,0.68,ایس ایس ایس ایس ایس ایس ایس ایس
+base,clip3,0,SAFE,,,,,2.37,0.14,اُسی اُسی اُسی اُسی اُسی اُسی اُسی
+base,clip4,0,SAFE,,,,,10.75,0.78,ایسان ایسان
+large-v3-turbo,clip1,0,SAFE,,,,,37.31,1.09,موسیقی موسیقی
+large-v3-turbo,clip2,0,SAFE,,,,,18.27,0.97,موسیقی
+large-v3-turbo,clip3,0,SAFE,,,,,19.37,1.16,موسیقی
+large-v3-turbo,clip4,0,SAFE,,,,,21.96,1.6,موسیقی
+medium,clip1,0,SAFE,,,,,25.24,0.74,[موسیقی] [میسے بھائی]
+medium,clip2,0,SAFE,,,,,18.98,1.01,[موسیقی]
+medium,clip3,0,SAFE,,,,,12.03,0.72,[موسیقی]
+medium,clip4,0,SAFE,,,,,12.8,0.93,[موسیقی]

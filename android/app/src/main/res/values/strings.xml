@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">voxtrap</string>
+    <string name="accessibility_label">VoxTrap mic test</string>
+    <string name="accessibility_description">VoxTrap uses this service only to test whether call audio can be heard on-device. It does not read your screen.</string>
 </resources>
