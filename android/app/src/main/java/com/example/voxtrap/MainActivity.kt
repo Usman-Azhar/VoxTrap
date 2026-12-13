@@ -149,6 +149,7 @@ class MainActivity : ComponentActivity() {
         // The gate needs the accessibility service (test build only). Do not record without it.
         if (!AccessibilityStatus.isEnabled(this)) {
             EventLog.add("STATE", "ACCESSIBILITY OFF - enable it first")
+            PipelineState.status = "Accessibility OFF"
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             return
         }
@@ -161,10 +162,13 @@ class MainActivity : ComponentActivity() {
             .putExtra(MicGateService.EXTRA_SOURCE, source)
             .putExtra(MicGateService.EXTRA_MODE, mode)
         startForegroundService(intent)
+        LivePipeline.startProtection(this)
     }
 
     private fun stopProtection() {
         stopService(Intent(this, MicGateService::class.java))
+        VoxAccessibilityService.instance?.stopGate()
+        LivePipeline.stopProtection()
     }
 
     companion object {
@@ -273,6 +277,10 @@ private fun TestScreen(
             .padding(16.dp)
     ) {
         Text(text = "VoxTrap - Day 1 phone tests", fontSize = 20.sp)
+
+        Spacer(Modifier.height(12.dp))
+
+        ProtectionCard()
 
         Spacer(Modifier.height(12.dp))
 
@@ -587,6 +595,7 @@ private fun TestScreen(
 
             RuleDebugPanel(context)
             WhisperDebugPanel(context)
+            FakeTranscriptBox(context)
         }
 
         // Later chunks add their own test buttons here.

@@ -122,6 +122,7 @@ class GateRecorder(
         if (callEnded) {
             logVerdict()
             resetCallCounters()
+            LivePipeline.reset()
         }
 
         if (recordMode == MODE_AT_ANSWER) {
@@ -238,6 +239,7 @@ class GateRecorder(
             val peak = peakAbs / 32768.0
 
             writeRingBuffer(block, read)
+            LivePipeline.onAudio(block, read, context, tag)
             writeDebugClip(block, read)
 
             // API 29: tells us if Android silenced our recording.
