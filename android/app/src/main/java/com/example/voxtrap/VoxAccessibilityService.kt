@@ -80,6 +80,17 @@ class VoxAccessibilityService : AccessibilityService() {
         }
     }
 
+    /**
+     * A copy of the newest [seconds] seconds of call audio from this service's
+     * recorder (tag "ACC"), oldest sample first. This is the recorder that
+     * works during a call. Empty when the gate is not running or nothing was
+     * recorded yet. Memory only; nothing is stored.
+     */
+    fun snapshotAudio(seconds: Int): ShortArray {
+        val current = recorder ?: return ShortArray(0)
+        return current.snapshot(seconds)
+    }
+
     private fun disconnect() {
         if (!connected) return
         connected = false

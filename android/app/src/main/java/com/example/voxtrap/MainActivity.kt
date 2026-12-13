@@ -584,6 +584,9 @@ private fun TestScreen(
             ) {
                 Text("Delete debug clip")
             }
+
+            RuleDebugPanel(context)
+            WhisperDebugPanel(context)
         }
 
         // Later chunks add their own test buttons here.

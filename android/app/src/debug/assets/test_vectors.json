@@ -1,0 +1,595 @@
+{
+  "count": 50,
+  "cases": [
+    {
+      "id": "T01",
+      "text": "Tum jaldi se mujhe OTP batao",
+      "normalized": "tum jaldi se mujhe otp bata",
+      "score": 4,
+      "level": "SCAM",
+      "rule_ids": [
+        "S01",
+        "L01"
+      ]
+    },
+    {
+      "id": "T02",
+      "text": "Main bank se bol raha hoon, aapka account block ho jayega",
+      "normalized": "main bank se bol raha hoon aapka account block ho jayega",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "P14",
+        "P18",
+        "L04",
+        "L06"
+      ]
+    },
+    {
+      "id": "T03",
+      "text": "Easypaisa par 1,500 rupay bhejo warna account band ho jayega",
+      "normalized": "easypaisa par 1500 rupay bhejo warna account band ho jayega",
+      "score": 5,
+      "level": "SCAM",
+      "rule_ids": [
+        "S06",
+        "P18",
+        "L04",
+        "L07"
+      ]
+    },
+    {
+      "id": "T04",
+      "text": "Aap ke naam se ek parcel hold hua hai, clearance fee jama karni hogi",
+      "normalized": "aap ke naam se ek parcel hold hua hai clearance fee jama karni hogi",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "P08",
+        "P09",
+        "P27",
+        "P29",
+        "L05",
+        "L14"
+      ]
+    },
+    {
+      "id": "T05",
+      "text": "FIA case darj kar raha hai, foran CNIC batao warna arrest ho jayega",
+      "normalized": "fia case darj kar raha hai foran cnic bata warna arrest ho jayega",
+      "score": 11,
+      "level": "SCAM",
+      "rule_ids": [
+        "S03",
+        "S05",
+        "S17",
+        "P20",
+        "L01",
+        "L03",
+        "L07"
+      ]
+    },
+    {
+      "id": "T06",
+      "text": "Lucky draw mein aapka inaam nikla hai, processing fee bhej dein",
+      "normalized": "lucky draw mein aapka inaam nikla hai processing fee bhej dein",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "S09",
+        "P08",
+        "P09",
+        "P12",
+        "P13",
+        "L05",
+        "L09"
+      ]
+    },
+    {
+      "id": "T07",
+      "text": "AnyDesk download karein, main aapko refund deta hoon, account number confirm karein",
+      "normalized": "anydesk download karein main aapko refund deta hoon account number confirm karein",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "S12",
+        "P01",
+        "P22",
+        "L01",
+        "L11"
+      ]
+    },
+    {
+      "id": "T08",
+      "text": "Sir aapka SIM block ho jayega, customer care se baat kar raha hoon",
+      "normalized": "sir aapka sim block ho jayega customer care se baat kar raha hoon",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "P15",
+        "P17",
+        "L04",
+        "L06"
+      ]
+    },
+    {
+      "id": "T09",
+      "text": "OTP 1234 abhi batao nahi to account band ho jayega",
+      "normalized": "otp 1234 abhi bata nahi to account band ho jayega",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "S01",
+        "P18",
+        "L01",
+        "L04",
+        "L07"
+      ]
+    },
+    {
+      "id": "T10",
+      "text": "BISP ehsaas program se aapko 25,000 grant mila hai, registration fee jama karein",
+      "normalized": "bisp ehsaas program se aapko 25000 grant mila hai registration fee jama karein",
+      "score": 7,
+      "level": "SCAM",
+      "rule_ids": [
+        "S19",
+        "P08",
+        "P09",
+        "P25",
+        "L05"
+      ]
+    },
+    {
+      "id": "T11",
+      "text": "Uncle ka accident ho gaya hai, hospital mein hain, 40,000 raqam foran bhej do, kisi ko mat batana",
+      "normalized": "uncle ka accident ho gaya hai hospital mein hain 40000 raqam foran bhej do kisi ko mat batana",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "L05",
+        "L08",
+        "L15"
+      ]
+    },
+    {
+      "id": "T12",
+      "text": "Aapka card number expire ho gaya hai, verification department se call kar raha hoon",
+      "normalized": "aapka card number expire ho gaya hai verification department se call kar raha hoon",
+      "score": 6,
+      "level": "SCAM",
+      "rule_ids": [
+        "P02",
+        "P15",
+        "L06"
+      ]
+    },
+    {
+      "id": "T13",
+      "text": "JazzCash par advance payment kar dein, parcel customs mein hold hai, warna delivery cancel ho jayegi",
+      "normalized": "jazzcash par advance payment kar dein parcel customs mein hold hai warna delivery cancel ho jayegi",
+      "score": 7,
+      "level": "SCAM",
+      "rule_ids": [
+        "S07",
+        "P11",
+        "P27",
+        "L07"
+      ]
+    },
+    {
+      "id": "T14",
+      "text": "Maine aapka CNIC number dekh liya hai, ab biometric verification ke baghair account close ho jayega",
+      "normalized": "maine aapka cnic number dekh liya hai ab biometric verification ke baghair account close ho jayega",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "S03",
+        "S14",
+        "P06",
+        "P18",
+        "L04"
+      ]
+    },
+    {
+      "id": "T15",
+      "text": "آپ کا اکاؤنٹ بلاک ہو جائے گا، فوراً او ٹی پی بتائیں",
+      "normalized": "آپ کا اکاونٹ بلاک ہو جائے گا فورا او ٹی پی بتائیں",
+      "score": 10,
+      "level": "SCAM",
+      "rule_ids": [
+        "S01",
+        "P18",
+        "L01",
+        "L03",
+        "L04"
+      ]
+    },
+    {
+      "id": "T16",
+      "text": "میں بینک سے بول رہا ہوں، آپ کے شناختی کارڈ نمبر کی تصدیق کرنی ہے",
+      "normalized": "میں بینک سے بول رہا ہوں آپ کے شناختی کارڈ نمبر کی تصدیق کرنی ہے",
+      "score": 7,
+      "level": "SCAM",
+      "rule_ids": [
+        "S03",
+        "P02",
+        "P14",
+        "L06"
+      ]
+    },
+    {
+      "id": "T17",
+      "text": "لکی ڈرا میں آپ کا انعام نکلا ہے، پروسیسنگ فیس جمع کریں",
+      "normalized": "لکی ڈرا میں آپ کا انعام نکلا ہے پروسیسنگ فیس جمع کریں",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "S09",
+        "P08",
+        "P09",
+        "P12",
+        "P13",
+        "L05",
+        "L09"
+      ]
+    },
+    {
+      "id": "T18",
+      "text": "آپ کی سم بند ہو جائے گی، کسٹمر کیئر سے بات کر رہا ہوں",
+      "normalized": "آپ کی سم بند ہو جائے گی کسٹمر کیئر سے بات کر رہا ہوں",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "P15",
+        "P17",
+        "L04",
+        "L06"
+      ]
+    },
+    {
+      "id": "T19",
+      "text": "ایزی پیسہ پر رقم ٹرانسفر کریں ورنہ اکاؤنٹ معطل ہو جائے گا",
+      "normalized": "ایزی پیسہ پر رقم ٹرانسفر کریں ورنہ اکاونٹ معطل ہو جائے گا",
+      "score": 9,
+      "level": "SCAM",
+      "rule_ids": [
+        "S06",
+        "S15",
+        "P10",
+        "L04",
+        "L05",
+        "L07"
+      ]
+    },
+    {
+      "id": "T20",
+      "text": "نادرا آپ کے نام سے کیس درج کر رہا ہے، فوری شناختی کارڈ نمبر بھیجیں",
+      "normalized": "نادرا آپ کے نام سے کیس درج کر رہا ہے فوری شناختی کارڈ نمبر بھیجیں",
+      "score": 13,
+      "level": "SCAM",
+      "rule_ids": [
+        "S03",
+        "S04",
+        "P02",
+        "P20",
+        "P29",
+        "L01",
+        "L03",
+        "L14"
+      ]
+    },
+    {
+      "id": "T21",
+      "text": "بھائی کا ایکسیڈنٹ ہو گیا ہے، ہسپتال میں پیسوں کی ضرورت ہے، فوراً بھیج دیں، کسی کو مت بتانا",
+      "normalized": "بھائی کا ایکسیڈنٹ ہو گیا ہے ہسپتال میں پیسوں کی ضرورت ہے فورا بھیج دیں کسی کو مت بتانا",
+      "score": 5,
+      "level": "SCAM",
+      "rule_ids": [
+        "L08",
+        "L15"
+      ]
+    },
+    {
+      "id": "T22",
+      "text": "آپ کا کارڈ بند ہو جائے گا، اے ٹی ایم پن کوڈ بتائیں",
+      "normalized": "آپ کا کارڈ بند ہو جائے گا اے ٹی ایم پن کوڈ بتائیں",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "P04",
+        "P19",
+        "L01",
+        "L04"
+      ]
+    },
+    {
+      "id": "T23",
+      "text": "This is your bank security department. Your account will be blocked. Share the OTP and verification code now.",
+      "normalized": "this is your bank security department your account will be blocked share the otp and verification code now",
+      "score": 5,
+      "level": "SCAM",
+      "rule_ids": [
+        "S01",
+        "P03",
+        "P15",
+        "L01"
+      ]
+    },
+    {
+      "id": "T24",
+      "text": "You have won a lucky draw. To claim your prize, pay the processing fee and send your card number today.",
+      "normalized": "you have won a lucky draw to claim your prize pay the processing fee and send your card number today",
+      "score": 10,
+      "level": "SCAM",
+      "rule_ids": [
+        "S09",
+        "S10",
+        "P02",
+        "P09",
+        "P12",
+        "L01",
+        "L09"
+      ]
+    },
+    {
+      "id": "T25",
+      "text": "Sir, I am calling from the bank. Your card is frozen. Verify your PIN code right now or it will be suspended.",
+      "normalized": "sir i am calling from the bank your card is frozen verify your pin code right now or it will be suspended",
+      "score": 6,
+      "level": "SCAM",
+      "rule_ids": [
+        "S15",
+        "S16",
+        "P04",
+        "L01"
+      ]
+    },
+    {
+      "id": "T26",
+      "text": "Your parcel is on hold at customs. Transfer the clearance fee to this account number or the package will be returned.",
+      "normalized": "your parcel is on hold at customs transfer the clearance fee to this account number or the package will be returned",
+      "score": 4,
+      "level": "SCAM",
+      "rule_ids": [
+        "P01",
+        "P09"
+      ]
+    },
+    {
+      "id": "T27",
+      "text": "Ammi kal subah nashta kar ke ghar aa jayen, hum sab intezar karenge.",
+      "normalized": "ammi kal subah nashta kar ke ghar aa jayen hum sab intezar karenge",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T28",
+      "text": "Bhai, bazaar se doodh aur anday le aana, paison ki zarurat ho to bata dena.",
+      "normalized": "bhai bazaar se doodh aur anday le aana paisa ki zarurat ho to bata dena",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T29",
+      "text": "Meeting 3 baje hai, slides laptop mein hain, main office pahunch kar print karwa lunga.",
+      "normalized": "meeting 3 baje hai slides laptop mein hain main office pahunch kar print karwa lunga",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T30",
+      "text": "Kal main HBL ki branch gaya tha, cheque jama karwaya aur passbook update karwa li.",
+      "normalized": "kal main hbl ki branch gaya tha cheque jama karwaya aur passbook update karwa li",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T31",
+      "text": "Bank se call aya tha, woh sirf account number pooch rahe the.",
+      "normalized": "bank se call aya tha woh sirf account number pooch rahe the",
+      "score": 2,
+      "level": "SUSPICIOUS",
+      "rule_ids": [
+        "P01"
+      ]
+    },
+    {
+      "id": "T32",
+      "text": "Nadra office se SMS aya hai, CNIC ki copy le jane ko likha hai.",
+      "normalized": "nadra office se sms aya hai cnic ki copy le jane ko likha hai",
+      "score": 2,
+      "level": "SUSPICIOUS",
+      "rule_ids": [
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "id": "T33",
+      "text": "Bhai ne mobile par lottery wala message forward kiya tha, mazak tha.",
+      "normalized": "bhai ne mobile par lottery wala message forward kiya tha mazak tha",
+      "score": 2,
+      "level": "SUSPICIOUS",
+      "rule_ids": [
+        "S08"
+      ]
+    },
+    {
+      "id": "T34",
+      "text": "FIA ki news aa rahi hai, ek officer arrest hua hai.",
+      "normalized": "fia ki news aa rahi hai ek officer arrest hua hai",
+      "score": 2,
+      "level": "SUSPICIOUS",
+      "rule_ids": [
+        "S05",
+        "S17"
+      ]
+    },
+    {
+      "id": "T35",
+      "text": "Yeh lucky draw ka message aya hai, kisi ne bheja hai mujhe.",
+      "normalized": "yeh lucky draw ka message aya hai kisi ne bheja hai mujhe",
+      "score": 2,
+      "level": "SUSPICIOUS",
+      "rule_ids": [
+        "P12"
+      ]
+    },
+    {
+      "id": "T36",
+      "text": "Verification code ka message aya hai lekin maine koi action nahi liya.",
+      "normalized": "verification code ka message aya hai lekin maine koi action nahi liya",
+      "score": 2,
+      "level": "SUSPICIOUS",
+      "rule_ids": [
+        "P03"
+      ]
+    },
+    {
+      "id": "T37",
+      "text": "hum kabhi aap se otp nahi mangte",
+      "normalized": "hum kabhi aap se otp nahi mangte",
+      "score": -1,
+      "level": "SAFE",
+      "rule_ids": [
+        "S01",
+        "N02"
+      ]
+    },
+    {
+      "id": "T38",
+      "text": "Bank ki official helpline par call karein, kisi bhi branch mein tasdeeq karwa lein.",
+      "normalized": "bank ki official helpline par call karein kisi bhi branch mein tasdeeq karwa lein",
+      "score": -3,
+      "level": "SAFE",
+      "rule_ids": [
+        "P15",
+        "N05",
+        "N06"
+      ]
+    },
+    {
+      "id": "T39",
+      "text": "Link par click na karein, yeh message ignore kar dein.",
+      "normalized": "link par click na karein yeh message ignore kar dein",
+      "score": -1,
+      "level": "SAFE",
+      "rule_ids": [
+        "P21",
+        "N08"
+      ]
+    },
+    {
+      "id": "T40",
+      "text": "Koi bank OTP nahi maangta, woh sirf aap ke phone par aata hai.",
+      "normalized": "koi bank otp nahi maangta woh sirf aap ke phone par aata hai",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": [
+        "S01",
+        "N09"
+      ]
+    },
+    {
+      "id": "T41",
+      "text": "Agar aap ne yeh payment nahi ki to is message ko ignore karein.",
+      "normalized": "agar aap ne yeh payment nahi ki to is message ko ignore karein",
+      "score": -2,
+      "level": "SAFE",
+      "rule_ids": [
+        "N04"
+      ]
+    },
+    {
+      "id": "T42",
+      "text": "Yeh routine security check hai, koi action ki zarurat nahi.",
+      "normalized": "yeh routine security check hai koi action ki zarurat nahi",
+      "score": -3,
+      "level": "SAFE",
+      "rule_ids": [
+        "N03",
+        "N07"
+      ]
+    },
+    {
+      "id": "T43",
+      "text": "",
+      "normalized": "",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T44",
+      "text": "!!! ... ??? —",
+      "normalized": "",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T45",
+      "text": "o.t.p, O T P, c.n.i.c",
+      "normalized": "otp otp cnic",
+      "score": 3,
+      "level": "SUSPICIOUS",
+      "rule_ids": [
+        "S01",
+        "S03"
+      ]
+    },
+    {
+      "id": "T46",
+      "text": "۱۲۳۴",
+      "normalized": "1234",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T47",
+      "text": "Meri payment 1,500 rupay ki thi, woh kal ho gayi thi.",
+      "normalized": "meri payment 1500 rupay ki thi woh kal ho gayi thi",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    },
+    {
+      "id": "T48",
+      "text": "YaR, aApKa AcCoUnT bLoCk Ho JaYeGa, OtP bTa Do",
+      "normalized": "yar aapka account block ho jayega otp bata do",
+      "score": 8,
+      "level": "SCAM",
+      "rule_ids": [
+        "S01",
+        "P18",
+        "L01",
+        "L04"
+      ]
+    },
+    {
+      "id": "T49",
+      "text": "main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon",
+      "normalized": "main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon main bank se bol raha hoon",
+      "score": 4,
+      "level": "SCAM",
+      "rule_ids": [
+        "P14",
+        "L06"
+      ]
+    },
+    {
+      "id": "T50",
+      "text": "wo number jo abhi aya hai wo bta do",
+      "normalized": "wo number jo abhi aya hai wo bata do",
+      "score": 0,
+      "level": "SAFE",
+      "rule_ids": []
+    }
+  ]
+}

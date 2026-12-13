@@ -76,8 +76,18 @@ class GateRecorder(
     private var running = false
 
     // Last 10 seconds of audio, in memory only. Wiped on stop.
+    // The record thread writes while the UI thread reads, so every access to
+    // ringBuffer / ringPos / ringFilled happens inside ringLock.
     private var ringBuffer: ShortArray? = null
     private var ringPos = 0
+
+    // How many samples were really written since start (never more than the
+    // buffer size). Samples after this point were never recorded, so they must
+    // not be handed out as audio.
+    private var ringFilled = 0
+
+    // ONE lock for both directions: record thread writes, UI thread copies.
+    private val ringLock = Any()
 
     // Call state we saw before, so we only judge the gate when a call ends.
     private var previousCallState = CallStateMonitor.State.IDLE
@@ -171,8 +181,11 @@ class GateRecorder(
         record.startRecording()
         audioRecord = record
 
-        ringBuffer = ShortArray(SAMPLE_RATE * 10) // 10 seconds
-        ringPos = 0
+        synchronized(ringLock) {
+            ringBuffer = ShortArray(SAMPLE_RATE * 10) // 10 seconds
+            ringPos = 0
+            ringFilled = 0
+        }
 
         // A new recording starts a new debug clip, so calls never mix.
         if (debugClip != null) {
@@ -318,11 +331,42 @@ class GateRecorder(
 
     /** Keeps the last 10 seconds of audio in a circle, in memory only. */
     private fun writeRingBuffer(block: ShortArray, read: Int) {
-        val buffer = ringBuffer ?: return
-        for (i in 0 until read) {
-            buffer[ringPos] = block[i]
-            ringPos = (ringPos + 1) % buffer.size
+        synchronized(ringLock) {
+            val buffer = ringBuffer ?: return
+            for (i in 0 until read) {
+                buffer[ringPos] = block[i]
+                ringPos = (ringPos + 1) % buffer.size
+            }
+            ringFilled = minOf(ringFilled + read, buffer.size)
         }
+    }
+
+    /**
+     * A copy of the newest [seconds] seconds (at most 10) of real audio,
+     * oldest sample first. Only samples that were actually written are
+     * returned, so the initial zeros never leak into a transcription.
+     * Empty when nothing has been recorded yet.
+     */
+    fun snapshot(seconds: Int): ShortArray = synchronized(ringLock) {
+        val buffer = ringBuffer
+        if (buffer == null) {
+            return@synchronized ShortArray(0)
+        }
+        val wanted = minOf(maxOf(seconds, 0), MAX_SNAPSHOT_SECONDS)
+        val count = minOf(wanted * SAMPLE_RATE, ringFilled)
+        if (count <= 0) {
+            return@synchronized ShortArray(0)
+        }
+
+        // ringPos is the next slot to write, so the oldest kept sample is
+        // count slots behind it (the buffer wraps, hence the modulo).
+        val out = ShortArray(count)
+        var index = (ringPos - count + buffer.size) % buffer.size
+        for (i in 0 until count) {
+            out[i] = buffer[index]
+            index = (index + 1) % buffer.size
+        }
+        out
     }
 
     private fun stopRecording() {
@@ -344,9 +388,12 @@ class GateRecorder(
         audioRecord = null
 
         // Throw the audio away, in memory only.
-        ringBuffer?.let { Arrays.fill(it, 0) }
-        ringBuffer = null
-        ringPos = 0
+        synchronized(ringLock) {
+            ringBuffer?.let { Arrays.fill(it, 0) }
+            ringBuffer = null
+            ringPos = 0
+            ringFilled = 0
+        }
 
         EventLog.add(tag, "buffer wiped")
     }
@@ -407,6 +454,10 @@ class GateRecorder(
 
         private const val SAMPLE_RATE = 16000
         private const val BLOCK_SHORTS = 8000 // 0.5 seconds at 16 kHz
+
+        /** The ring buffer holds 10 seconds; snapshots never ask for more. */
+        private const val MAX_SNAPSHOT_SECONDS = 10
+
         private const val BELOW_THRESHOLD = 0.006f
 
         /** RMS at or above this counts as speech-level audio. */
