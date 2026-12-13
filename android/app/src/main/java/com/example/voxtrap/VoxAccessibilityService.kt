@@ -5,13 +5,15 @@ import android.content.Intent
 import android.view.accessibility.AccessibilityEvent
 
 /**
- * DEBUG EXPERIMENT ONLY.
+ * PART OF THE PRODUCT FLOW.
  *
- * Android silences the normal microphone during a call. This service checks
- * whether an accessibility service can still hear audio on speakerphone.
+ * Android silences a normal app's microphone during a call. With audio source
+ * VOICE_RECOGNITION the call audio can be heard on speakerphone only while
+ * this service is enabled in Settings. Without it, capture stops.
  *
  * It never reads the screen: onAccessibilityEvent and onInterrupt are empty,
- * and no event or window content is stored or logged.
+ * and no event or window content is stored or logged. The accessibility
+ * permission is used only to get call audio.
  */
 class VoxAccessibilityService : AccessibilityService() {
 

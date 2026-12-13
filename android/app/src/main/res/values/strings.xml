@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">voxtrap</string>
-    <string name="accessibility_label">VoxTrap mic test</string>
-    <string name="accessibility_description">VoxTrap uses this service only to test whether call audio can be heard on-device. It does not read your screen.</string>
+    <string name="accessibility_label">VoxTrap call listener</string>
+    <string name="accessibility_description">VoxTrap uses this only so Android lets the app hear the speakerphone during a call. It does not read your screen.</string>
 </resources>

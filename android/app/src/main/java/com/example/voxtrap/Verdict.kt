@@ -4,7 +4,7 @@ import android.content.Context
 
 /**
  * What the rules think about a call.
- * The rules engine arrives on Day 3; nothing calls this yet.
+ * The rules engine is not built yet, so nothing calls this so far.
  */
 enum class Verdict { SAFE, SUSPICIOUS, SCAM }
 

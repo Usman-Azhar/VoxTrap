@@ -50,9 +50,9 @@
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
-        <!-- DEBUG TEST ONLY. Checks whether an accessibility service can hear
-             call audio while Android silences a normal app. It reads no screen
-             content: the event callbacks are empty. -->
+        <!-- Part of the product flow: on this phone Android only lets the app
+             hear call audio from here. It reads no screen content: the event
+             callbacks are empty (canRetrieveWindowContent=false). -->
         <service
             android:name=".VoxAccessibilityService"
             android:exported="true"

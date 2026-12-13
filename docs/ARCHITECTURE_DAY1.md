@@ -22,6 +22,9 @@ What exists today (Day 1):
 
 Nothing is stored on disk: audio and text stay in memory only.
 
-## Accessibility capture (debug experiment)
+## Accessibility service (part of the product flow)
 
-Accessibility capture is a debug experiment. If used, it must be documented in the threat model because accessibility services are a powerful permission. The test service (`VoxAccessibilityService`) only runs a gate recording to see whether call audio can be heard while a normal foreground-service microphone is silenced. It deliberately has `canRetrieveWindowContent="false"` and keeps `onAccessibilityEvent` and `onInterrupt` empty, so it never reads, stores or logs screen content. It is a test tool, not part of the intended product flow.
+`VoxAccessibilityService` is now part of the product flow: on this phone it is the only way the app can hear call audio. Android silences a normal app's microphone during a call; with audio source `VOICE_RECOGNITION` the audio is audible on speakerphone only while this service is enabled, and it stops again when the service is switched off.
+
+It still reads no screen content. `canRetrieveWindowContent="false"` is set, and `onAccessibilityEvent` and `onInterrupt` are empty, so nothing from the screen is ever read, stored or logged. Accessibility is a powerful permission, so this stays in the threat model: the app asks for it only to get call audio.
+

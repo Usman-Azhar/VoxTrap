@@ -3,7 +3,7 @@
 **Date:** 12 Dec 2026
 **Device:** Infinix X6816C, Android 11 (API 30), SIM installed
 **App:** com.example.voxtrap, debug build
-**Status:** build and idle smoke test done. Real-call result still to be measured.
+**Status:** build and idle smoke test done. Real-call result measured; the service turned out to be required (see Finding below).
 
 ## 1. What we did
 
@@ -14,11 +14,11 @@ Android silenced the normal microphone on a real call (see `MIC_GATE_FINDINGS.md
 - Added `VoxAccessibilityService`: it records while the phone is in a call, but reads no screen content. `onAccessibilityEvent` and `onInterrupt` are empty. It exposes a live `instance` so the test screen can start and stop the recorder.
 - Added a config with `canRetrieveWindowContent="false"` and only `typeWindowStateChanged` events, plus a manifest entry that needs the system-only `BIND_ACCESSIBILITY_SERVICE` permission. No new app permissions, no INTERNET.
 - Added four screen controls: open Accessibility settings, the `CONNECTED / NOT CONNECTED` status line, start the gate in the accessibility service, and stop it. Default source is now `VOICE_RECOGNITION`.
-- Documented in `ARCHITECTURE_DAY1.md` that this is a debug experiment and belongs in the threat model.
+- Documented in `ARCHITECTURE_DAY1.md` that this is a debug experiment and belongs in the threat model. (superseded 12 Dec: see Finding below — the service is now part of the product flow.)
 
 ## 2. How it works
 
-1. The user enables **VoxTrap mic test** in Settings > Accessibility > Installed apps. Android then keeps the service bound and sets `VoxAccessibilityService.instance`.
+1. The user enables **VoxTrap call listener** in Settings > Accessibility > Installed apps. Android then keeps the service bound and sets `VoxAccessibilityService.instance`.
 2. Pressing **4b-2** calls `startGate(source, mode)` on that live instance. The service creates `GateRecorder(this, source, mode, "ACC")` and its own `CallStateMonitor`.
 3. `AT_ANSWER` starts recording when the call is answered; `ALWAYS` starts at once and keeps going. This mirrors the foreground service exactly.
 4. Each 0.5 s block logs `src`, `mode`, `rms`, `peak`, `silenced`, `audioMode` and `speaker` under the `ACC` tag. Audio stays in a 10 s RAM buffer and is zeroed when recording stops.
@@ -33,7 +33,23 @@ Android silenced the normal microphone on a real call (see `MIC_GATE_FINDINGS.md
 - The refactored foreground service still works: identical `[MIC]` lines, `buffer wiped`, `service stopped`.
 - The `4b-2` button gives a clear message when the service is not enabled.
 - Status line shows `CONNECTED` once the service is on (and is refreshed on resume).
-- **12 Dec, 22 s real call, speaker on:** the *ordinary foreground service* with `VOICE_RECOGNITION` recorded `silenced=false` on all 44 blocks, `maxRms=0.0456`, and levels up to `rms=0.0182 peak=0.172`. Accessibility was not needed for this. The earlier silenced result used source `MIC`, so the audio source appears to matter on this phone.
+- **12 Dec, 22 s real call, speaker on:** the *ordinary foreground service* with `VOICE_RECOGNITION` recorded `silenced=false` on all 44 blocks, `maxRms=0.0456`, and levels up to `rms=0.0182 peak=0.172`. Accessibility was not needed for this. (superseded 12 Dec: see Finding below — the service was enabled during that run; with it off, capture stopped.) The earlier silenced result used source `MIC`, so the audio source matters too.
+
+## Finding: call capture needs an enabled accessibility service on this phone
+
+Measured on the Infinix X6816C (Android 11) on 12 Dec:
+
+- Audio source `MIC` is silenced during a call: 80 of 80 blocks logged `rms=0`, `silenced=true`, `audioMode=MODE_IN_CALL`.
+- Audio source `VOICE_RECOGNITION` with speakerphone on captured call audio **while `VoxAccessibilityService` was enabled**.
+- Disabling or removing the service stopped the capture. Enabling it again brought the capture back.
+
+So the audio source alone is not enough on this phone: the accessibility service is what makes Android share the call audio with us. This is a one-phone finding. It matches Android's audio-sharing documentation, which allows accessibility services to capture during a voice call.
+
+### Consequences
+
+- The PRD claim that VoxTrap needs "only the call-screening permission" is no longer true. Enabling the service is a required setup step, not an optional extra.
+- Threat model: accessibility is a powerful permission. Our service reads no screen content (`canRetrieveWindowContent="false"`, empty event callbacks), the app still has no network access, and no audio or text is written to disk. Those are the points to state plainly.
+- Demo checklist: service ON in Settings > Accessibility, battery unrestricted for the app, speaker on, volume at maximum. Do not reinstall the app afterwards, because a reinstall can switch the service off.
 
 ## 4. What is not verified yet
 
@@ -41,14 +57,14 @@ Whether the audio we hear during a speaker call is the **caller's speech** and n
 
 ## 5. Security notes
 
-- The service is debug-only and reads no screen content. It has no event or window access enabled in its config.
+- The service reads no screen content. It has no event or window access enabled in its config.
 - No audio or text is written to disk; the buffer is memory-only and wiped.
 - No new permissions and no network access. The manifest entry is the standard accessibility binding, not a runtime permission.
-- Accessibility is a powerful permission. Keep it enabled only on the test phone, disable it after the experiment, and put it in the threat model if the approach is ever used outside debugging.
+- Accessibility is a powerful permission. It stays in the threat model, and the app must say plainly why it asks for it: call audio only.
 
 ## 6. How to run the decisive test
 
-1. In VoxTrap select source `VOICE_RECOGNITION`, mode `At answer`, then press **4. Start protection** (no accessibility permission needed for this run).
+1. In Settings > Accessibility, enable **VoxTrap call listener** (without it there is no call audio on this phone). In VoxTrap select source `VOICE_RECOGNITION`, mode `At answer`, then press **4. Start protection**.
 2. Call the phone from the second phone, answer, and leave it on speakerphone. Do not touch the phone during the call.
 3. Caller stays silent 10 s, talks normally 15 s, stays silent 10 s.
 4. Watch the `[MIC]` lines: `speaker=true`, `audioMode=MODE_IN_CALL`, `silenced=false`, and `rms` that rises only while the caller talks.

@@ -528,7 +528,7 @@ class GateRecorder(
             EventLog.add("DEBUG", "debug clip saved: $seconds seconds -> files/$DEBUG_CLIP_FILE")
             EventLog.add(
                 "DEBUG",
-                "adb exec-out run-as com.example.voxtrap cat files/debug_call.wav > debug_call.wav"
+                "cmd /c \"adb exec-out run-as com.example.voxtrap cat files/debug_call.wav > debug_call.wav\""
             )
             return true
         }
