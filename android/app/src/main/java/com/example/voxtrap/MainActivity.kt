@@ -596,6 +596,7 @@ private fun TestScreen(
             RuleDebugPanel(context)
             WhisperDebugPanel(context)
             FakeTranscriptBox(context)
+            PipelineSelfTestPanel(context)
         }
 
         // Later chunks add their own test buttons here.

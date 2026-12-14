@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.SystemClock
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** What came back from one transcription. Text is empty when nothing worked. */
 data class SttResult(val text: String, val millis: Long)
@@ -24,20 +25,57 @@ class WhisperEngine private constructor(private val context: Context) {
     // Guards both the context pointer and the native calls: one at a time.
     private val lock = Any()
 
+    // One load per process at a time, so two threads never read the model twice.
+    private val loadGuard = AtomicBoolean(false)
+
     // 0 means "no model loaded".
     @Volatile
     private var contextPtr: Long = 0L
+
+    // True while a load is reading the file (before the lock is taken).
+    @Volatile
+    private var loadRunning = false
 
     /** True while a model is in memory. Does not wait for the lock. */
     val isLoaded: Boolean
         get() = contextPtr != 0L
 
+    /** True while a load is running. Checked by the worker before it waits. */
+    val isLoading: Boolean
+        get() = loadRunning
+
+    /** "loaded", "loading" or "missing", for the pipeline diagnostic line. */
+    val stateText: String
+        get() = when {
+            isLoaded -> "loaded"
+            isLoading -> "loading"
+            else -> "missing"
+        }
+
     /**
      * Load a model file from the app's external files directory
      * (/sdcard/Android/data/com.example.voxtrap/files/).
      * An already loaded model is freed first. False on any failure.
+     *
+     * Only one load runs per process: a second caller gets false at once
+     * instead of reading the same file twice.
      */
-    fun load(modelFileName: String): Boolean = synchronized(lock) {
+    fun load(modelFileName: String): Boolean {
+        if (!loadGuard.compareAndSet(false, true)) {
+            EventLog.add(TAG, "another model load is already running - skipped")
+            return false
+        }
+        loadRunning = true
+        try {
+            return synchronized(lock) { loadLocked(modelFileName) }
+        } finally {
+            loadRunning = false
+            loadGuard.set(false)
+        }
+    }
+
+    // Called with lock held and loadGuard taken.
+    private fun loadLocked(modelFileName: String): Boolean {
         if (!WhisperLib.available) {
             EventLog.add(TAG, "native library not loaded - cannot load a model")
             return false
