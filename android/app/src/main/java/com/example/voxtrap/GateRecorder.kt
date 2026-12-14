@@ -211,6 +211,10 @@ class GateRecorder(
         )
 
         EventLog.add(tag, "recording started src=$sourceName mode=$recordMode")
+
+        if (recordMode == MODE_AT_ANSWER) {
+            EventLog.add(tag, "AUTO answered: recording started src=$sourceName")
+        }
     }
 
     /** Reads 0.5 s blocks and prints RMS / peak for each one. */
@@ -218,6 +222,8 @@ class GateRecorder(
         val block = ShortArray(BLOCK_SHORTS)
         val startedAt = SystemClock.elapsedRealtime()
         var lastIdleLog = 0L
+        var blocksSeen = 0
+        var silenceWarned = false
 
         while (running) {
             val read = record.read(block, 0, block.size)
@@ -244,6 +250,15 @@ class GateRecorder(
 
             // API 29: tells us if Android silenced our recording.
             val silenced = record.activeRecordingConfiguration?.isClientSilenced
+
+            // Auto mode: warn once if Android silences the first blocks.
+            if (recordMode == MODE_AT_ANSWER && blocksSeen < 4) {
+                blocksSeen++
+                if (silenced == true && !silenceWarned) {
+                    silenceWarned = true
+                    EventLog.add(tag, "AUTO audio silenced!")
+                }
+            }
 
             val inCall = CallSession.state != CallStateMonitor.State.IDLE
             val now = SystemClock.elapsedRealtime()

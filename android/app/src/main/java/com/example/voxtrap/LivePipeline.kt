@@ -358,6 +358,9 @@ object LivePipeline {
         ui.post { PipelineState.status = status }
     }
 
+    /** Sets PipelineState.status on the main thread. Safe from any thread. */
+    fun setStatus(status: String) = postStatus(status)
+
     private fun rms(pcm: ShortArray): Double {
         if (pcm.isEmpty()) return 0.0
         var sum = 0.0

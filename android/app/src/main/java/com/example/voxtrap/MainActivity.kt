@@ -66,8 +66,8 @@ class MainActivity : ComponentActivity() {
     private var callMonitor: CallStateMonitor? = null
     private var monitoring by mutableStateOf(false)
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {        super.onCreate(savedInstanceState)
+        ProtectionSettings.load(this)
 
         // A saved debug clip is only for one session. Delete leftovers at app start.
         GateRecorder.deleteDebugClipOnStart(this)

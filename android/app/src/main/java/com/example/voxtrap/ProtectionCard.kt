@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.sp
 /** Status card for the top of the screen. Shows no transcript text. */
 @Composable
 fun ProtectionCard() {
+    val appContext = LocalContext.current
     val level = PipelineState.level
     val color = when (level) {
         Verdict.SAFE -> Color(0xFF2E7D32)
@@ -78,7 +80,10 @@ fun ProtectionCard() {
                 )
                 Switch(
                     checked = PipelineState.autoCut,
-                    onCheckedChange = { PipelineState.autoCut = it }
+                    onCheckedChange = {
+                        PipelineState.autoCut = it
+                        ProtectionSettings.saveAutoCut(appContext, it)
+                    }
                 )
             }
         }

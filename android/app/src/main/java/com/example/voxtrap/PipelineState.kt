@@ -14,9 +14,9 @@ object PipelineState {
     var level by mutableStateOf(Verdict.SAFE)
     var conceptLabels by mutableStateOf<List<String>>(emptyList())
 
-    // "Listening" / "Idle" / "Accessibility OFF" / "Model missing"
+    // "Protected" / "Setup needed" / "Model missing" / "Call in progress" / "Listening to call"
     var status by mutableStateOf("Idle")
 
-    // Default OFF. Memory only, never saved.
-    var autoCut by mutableStateOf(false)
+    // Default ON. Saved as one yes/no in ProtectionSettings; loaded at service start.
+    var autoCut by mutableStateOf(true)
 }

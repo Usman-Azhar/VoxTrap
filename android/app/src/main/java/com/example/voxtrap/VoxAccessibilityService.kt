@@ -1,8 +1,11 @@
 package com.example.voxtrap
 
+import android.Manifest
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.view.accessibility.AccessibilityEvent
+import androidx.core.content.ContextCompat
 
 /**
  * PART OF THE PRODUCT FLOW.
@@ -26,6 +29,33 @@ class VoxAccessibilityService : AccessibilityService() {
         instance = this
         connected = true
         EventLog.add("ACC", "accessibility service connected")
+
+        ProtectionSettings.load(this)
+        autoStart()
+    }
+
+    /** Starts protection by itself: no button, no screen. Never starts twice. */
+    private fun autoStart() {
+        if (recorder != null) return
+
+        val missing = when {
+            !isGranted(Manifest.permission.RECORD_AUDIO) -> "RECORD_AUDIO"
+            !isGranted(Manifest.permission.READ_PHONE_STATE) -> "READ_PHONE_STATE"
+            else -> null
+        }
+        if (missing != null) {
+            EventLog.add("ACC", "ACC auto-start skipped: $missing missing")
+            LivePipeline.setStatus("Setup needed")
+            return
+        }
+
+        startGate(GateRecorder.SOURCE_VOICE_RECOGNITION, GateRecorder.MODE_AT_ANSWER)
+        ModelKeeper.refreshStatus(this)
+    }
+
+    private fun isGranted(permission: String): Boolean {
+        return ContextCompat.checkSelfPermission(this, permission) ==
+            PackageManager.PERMISSION_GRANTED
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -56,6 +86,7 @@ class VoxAccessibilityService : AccessibilityService() {
         // Same call tracking as the foreground service.
         monitor = CallStateMonitor(this) { state ->
             CallSession.update(state)
+            ModelKeeper.onCallState(applicationContext, state)
             newRecorder.onCallState(state)
         }
         monitor?.start()
@@ -99,6 +130,7 @@ class VoxAccessibilityService : AccessibilityService() {
             instance = null
         }
         stopGate()
+        ModelKeeper.onServiceStop()
         EventLog.add("ACC", "accessibility service disconnected")
     }
 

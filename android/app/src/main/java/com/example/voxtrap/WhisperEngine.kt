@@ -25,7 +25,12 @@ class WhisperEngine private constructor(private val context: Context) {
     private val lock = Any()
 
     // 0 means "no model loaded".
+    @Volatile
     private var contextPtr: Long = 0L
+
+    /** True while a model is in memory. Does not wait for the lock. */
+    val isLoaded: Boolean
+        get() = contextPtr != 0L
 
     /**
      * Load a model file from the app's external files directory
