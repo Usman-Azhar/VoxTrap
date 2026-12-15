@@ -35,13 +35,15 @@ object WhisperLib {
     /**
      * Transcribe 16 kHz mono float samples. Returns "" on any error.
      * [prompt] is only used when it is not empty.
+     * [audioCtx] > 0 overrides whisper's audio context size; 0 keeps the default.
      */
     external fun transcribe(
         contextPtr: Long,
         samples: FloatArray,
         lang: String,
         nThreads: Int,
-        prompt: String
+        prompt: String,
+        audioCtx: Int
     ): String
 
     /** whisper.cpp build/CPU information, for the debug screen. */

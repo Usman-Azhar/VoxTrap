@@ -36,8 +36,8 @@ object LivePipeline {
 
     private const val TAG = "PIPE"
     private const val SAMPLE_RATE = 16000
-    private const val CHUNK_SAMPLES = 6 * SAMPLE_RATE
-    private const val OVERLAP_SAMPLES = 1 * SAMPLE_RATE
+    private const val CHUNK_SAMPLES = PipelineConfig.CHUNK_SECONDS * SAMPLE_RATE
+    private const val OVERLAP_SAMPLES = PipelineConfig.OVERLAP_SECONDS * SAMPLE_RATE
     private const val MIN_RMS = 0.006
     private const val MAX_WAITING = 2
     private const val WINDOW_CHUNKS = 5
@@ -281,7 +281,13 @@ object LivePipeline {
         // without MainActivity's Start button ever being pressed.
         if (!ensureModel(ctx, name)) return
 
-        val result = WhisperEngine.instance(ctx).transcribe(chunk.pcm, "ur", 4, "")
+        val result = WhisperEngine.instance(ctx).transcribe(
+            chunk.pcm,
+            "ur",
+            PipelineConfig.threads,
+            "",
+            PipelineConfig.audioCtx
+        )
         val sttSeconds = result.millis / 1000.0
 
         val text = result.text.trim()
@@ -538,6 +544,7 @@ object LivePipeline {
             PipelineState.score = 0
             PipelineState.level = Verdict.SAFE
             PipelineState.conceptLabels = emptyList()
+            PipelineState.cutScoreThisCall = 0
         }
     }
 
@@ -629,6 +636,7 @@ object LivePipeline {
 
         if (doCut) {
             EventLog.add(TAG, "PIPE cutting call ($source), score=${result.score}")
+            PipelineState.cutScoreThisCall = result.score
             // Safe from the worker thread: endCall() only talks to TelecomManager.
             VerdictHandler.handle(context, Verdict.SCAM, result.score)
         }

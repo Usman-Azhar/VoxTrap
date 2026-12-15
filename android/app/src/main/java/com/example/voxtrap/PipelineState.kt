@@ -19,4 +19,12 @@ object PipelineState {
 
     // Default ON. Saved as one yes/no in ProtectionSettings; loaded at service start.
     var autoCut by mutableStateOf(true)
+
+    // One-line summary of the last finished call, in memory only.
+    // Holds a level and score only: never transcript text or a phone number.
+    var lastCallLine by mutableStateOf("Last call: none yet")
+
+    // Score of the cut made during the current call, or 0 when it was not cut.
+    @Volatile
+    var cutScoreThisCall: Int = 0
 }

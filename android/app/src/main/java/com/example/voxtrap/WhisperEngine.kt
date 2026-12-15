@@ -143,7 +143,8 @@ class WhisperEngine private constructor(private val context: Context) {
         pcm: ShortArray,
         lang: String = "ur",
         threads: Int = 4,
-        prompt: String = ""
+        prompt: String = "",
+        audioCtx: Int = 0
     ): SttResult = synchronized(lock) {
         if (contextPtr == 0L) {
             return SttResult("", 0L)
@@ -157,7 +158,7 @@ class WhisperEngine private constructor(private val context: Context) {
 
         val started = SystemClock.elapsedRealtime()
         val text = try {
-            WhisperLib.transcribe(contextPtr, samples, lang, threads, prompt)
+            WhisperLib.transcribe(contextPtr, samples, lang, threads, prompt, audioCtx)
         } catch (t: Throwable) {
             EventLog.add(TAG, "transcribe failed: ${t.javaClass.simpleName}")
             ""
