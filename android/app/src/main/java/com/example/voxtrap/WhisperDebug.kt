@@ -37,7 +37,8 @@ import kotlin.math.sqrt
 @Composable
 fun WhisperDebugPanel(context: Context) {
     var modelFile by remember { mutableStateOf("ggml-small-q5_1.bin") }
-    var threadsText by remember { mutableStateOf("4") }
+    var threadsText by remember { mutableStateOf(PipelineConfig.threads.toString()) }
+    var audioCtxText by remember { mutableStateOf(PipelineConfig.audioCtx.toString()) }
     var language by remember { mutableStateOf("ur") }
     var prompt by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
@@ -66,8 +67,24 @@ fun WhisperDebugPanel(context: Context) {
 
         OutlinedTextField(
             value = threadsText,
-            onValueChange = { threadsText = it },
+            onValueChange = {
+                threadsText = it
+                val n = it.trim().toIntOrNull()
+                if (n != null && n > 0) PipelineConfig.threads = n
+            },
             label = { Text("Threads") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        OutlinedTextField(
+            value = audioCtxText,
+            onValueChange = {
+                audioCtxText = it
+                val n = it.trim().toIntOrNull()
+                if (n != null && n >= 0) PipelineConfig.audioCtx = n
+            },
+            label = { Text("audio_ctx") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -150,15 +167,16 @@ fun WhisperDebugPanel(context: Context) {
                     )
                 )
 
-                val threadCount = max(1, threadsText.trim().toIntOrNull() ?: 4)
+                val threadCount = max(1, PipelineConfig.threads)
                 val lang = language.trim().ifEmpty { "ur" }
                 val initialPrompt = prompt
+                val audioCtx = PipelineConfig.audioCtx
 
                 busy = true
                 Thread {
                     try {
                         val result = WhisperEngine.instance(context)
-                            .transcribe(pcm, lang, threadCount, initialPrompt)
+                            .transcribe(pcm, lang, threadCount, initialPrompt, audioCtx)
                         val sttSeconds = result.millis / 1000.0
                         val rtf = if (seconds > 0) sttSeconds / seconds else 0.0
                         val text = if (result.text.isBlank()) "(no text)" else result.text.trim()

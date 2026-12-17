@@ -16,7 +16,8 @@ The app listens through the microphone, converts Urdu speech to text, scores it 
 
 ## Hard rules (security is the point of this project)
 1. NEVER add the INTERNET permission or any networking library. Zero network access.
-2. NEVER write audio or transcripts to disk. The only allowed file write is the existing debug clip in GateRecorder (debuggable builds only, button press). No SharedPreferences, Room, DataStore, cache files.
+2. NEVER write audio or transcripts to disk. The only allowed file write is the existing debug clip in GateRecorder (debuggable builds only, button press). No Room, DataStore, cache files.
+   SharedPreferences is allowed for the single boolean auto_cut setting only.
 3. Transcript text may be logged or shown ONLY when the app is debuggable (FLAG_DEBUGGABLE). In release builds: scores, levels and concept labels only. EventLog also writes to Logcat, so the same rule applies to EventLog.
 4. Do not add permissions that a chunk does not list (never READ_CALL_LOG, READ_SMS, READ_CONTACTS).
 5. Do not change Gradle/AGP/Kotlin/Compose versions. Do not add dependencies unless the chunk says so. The NDK/CMake native build for whisper.cpp is allowed only in chunks 8a/8b.

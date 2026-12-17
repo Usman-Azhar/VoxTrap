@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="960" height="720" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6573"/></marker></defs>
+<rect x="14" y="14" width="932" height="692" rx="16" fill="#fbfcfe" stroke="#1f3a5f" stroke-width="2.6"/>
+<text x="480.0" y="42.0" font-size="15.2" font-weight="700" fill="#1f3a5f" text-anchor="middle">TRUST BOUNDARY · ANDROID PHONE · Infinix X6816C, Android 11 (API 30) · OFFLINE, NO INTERNET</text>
+<text x="34.0" y="74.0" font-size="15.5" font-weight="700" fill="#5b6573" text-anchor="start">1 · Capture &amp; call control</text>
+<text x="350.0" y="74.0" font-size="15.5" font-weight="700" fill="#5b6573" text-anchor="start">2 · Detection (LivePipeline)</text>
+<text x="696.0" y="74.0" font-size="15.5" font-weight="700" fill="#5b6573" text-anchor="start">3 · Verdict, action &amp; UI</text>
+<rect x="30" y="84" width="262" height="84" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<text x="45.0" y="110.0" font-size="17.5" font-weight="700" fill="#1f3a5f" text-anchor="start">ScamScreeningService</text>
+<text x="45.0" y="131.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">Call screening service on ring</text>
+<text x="45.0" y="151.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">logs ring; never rejects</text>
+<rect x="30" y="178" width="262" height="102" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<text x="45.0" y="204.0" font-size="17.5" font-weight="700" fill="#1f3a5f" text-anchor="start">CallStateMonitor</text>
+<text x="45.0" y="225.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">with CallSession: RINGING →</text>
+<text x="45.0" y="245.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">OFFHOOK → IDLE; phone number</text>
+<text x="45.0" y="265.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">ignored, never stored/logged</text>
+<rect x="30" y="290" width="262" height="122" rx="11" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="45.0" y="316.0" font-size="16.0" font-weight="700" fill="#2e7d32" text-anchor="start">VoxAccessibilityService</text>
+<text x="45.0" y="337.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">GateRecorder tag “ACC”</text>
+<text x="45.0" y="357.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">source VOICE_RECOGNITION</text>
+<text x="45.0" y="377.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">16 kHz mono PCM16, 0.5 s</text>
+<text x="45.0" y="397.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">10 s RAM buffer; no files</text>
+<rect x="30" y="424" width="262" height="84" rx="11" fill="#f4f6f9" stroke="#5b6573" stroke-width="2"/>
+<text x="45.0" y="450.0" font-size="17.5" font-weight="700" fill="#5b6573" text-anchor="start">MicGateService (MIC)</text>
+<text x="45.0" y="471.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">diagnostic foreground service;</text>
+<text x="45.0" y="491.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">ignored while ACC is active</text>
+<rect x="30" y="518" width="262" height="82" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<text x="45.0" y="544.0" font-size="17.5" font-weight="700" fill="#1f3a5f" text-anchor="start">ModelKeeper</text>
+<text x="45.0" y="565.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">loads model on ring/OFFHOOK;</text>
+<text x="45.0" y="585.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">frees it 60 s after IDLE</text>
+<line x1="161.0" y1="168.0" x2="161.0" y2="178.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="161.0" y1="280.0" x2="161.0" y2="290.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="346" y="84" width="292" height="122" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<text x="361.0" y="110.0" font-size="17.5" font-weight="700" fill="#1f3a5f" text-anchor="start">Chunker</text>
+<text x="361.0" y="131.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">6 s chunks, 1 s overlap</text>
+<text x="361.0" y="151.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">new chunk every 5 s</text>
+<text x="361.0" y="171.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">skip if maxBlockRms &lt; 0.006</text>
+<text x="361.0" y="191.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">queue max 2; drops oldest</text>
+<rect x="346" y="218" width="292" height="102" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<text x="361.0" y="244.0" font-size="17.5" font-weight="700" fill="#1f3a5f" text-anchor="start">WhisperEngine + JNI</text>
+<text x="361.0" y="265.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">whisper.cpp v1.9.6, arm64-v8a</text>
+<text x="361.0" y="285.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">ggml-small-q5_1.bin, lang “ur”</text>
+<text x="361.0" y="305.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">4 threads · 1 lock · RAM only</text>
+<rect x="346" y="332" width="292" height="82" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<text x="361.0" y="358.0" font-size="17.5" font-weight="700" fill="#1f3a5f" text-anchor="start">Quality filters</text>
+<text x="361.0" y="379.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">reject empty, repetition loop,</text>
+<text x="361.0" y="399.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">echo-only keyword text</text>
+<rect x="346" y="426" width="292" height="102" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<text x="361.0" y="452.0" font-size="17.5" font-weight="700" fill="#1f3a5f" text-anchor="start">Window + RuleEngine</text>
+<text x="361.0" y="473.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">last 5 accepted chunks (≈30 s)</text>
+<text x="361.0" y="493.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">normalize → 77 rules → score</text>
+<text x="361.0" y="513.0" font-size="14.8" font-weight="normal" fill="#1c2430" text-anchor="start">concepts capped +4 / floor −4</text>
+<line x1="500.0" y1="206.0" x2="500.0" y2="218.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="500.0" y1="320.0" x2="500.0" y2="332.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="500.0" y1="414.0" x2="500.0" y2="426.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M 292.0 351.0 L 320.0 351.0 L 320.0 136.0 L 344.0 136.0" fill="none" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="692" y="84" width="238" height="102" rx="11" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+<text x="707.0" y="110.0" font-size="17.0" font-weight="700" fill="#1f3a5f" text-anchor="start">Rule verdict</text>
+<text x="707.0" y="131.0" font-size="14.4" font-weight="normal" fill="#2e7d32" text-anchor="start">SAFE  (total &lt; 2)</text>
+<text x="707.0" y="151.0" font-size="14.4" font-weight="normal" fill="#9a6700" text-anchor="start">SUSPICIOUS  (2–3)</text>
+<text x="707.0" y="171.0" font-size="14.4" font-weight="normal" fill="#b3261e" text-anchor="start">SCAM  (≥ 4)</text>
+<rect x="692" y="198" width="238" height="122" rx="11" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+<text x="707.0" y="224.0" font-size="17.5" font-weight="700" fill="#b3261e" text-anchor="start">Actions (once/call)</text>
+<text x="707.0" y="245.0" font-size="14.4" font-weight="normal" fill="#1c2430" text-anchor="start">SCAM + OFFHOOK + auto-cut</text>
+<text x="707.0" y="265.0" font-size="14.4" font-weight="normal" fill="#1c2430" text-anchor="start">→ CallCutter.endCall()</text>
+<text x="707.0" y="285.0" font-size="14.4" font-weight="normal" fill="#1c2430" text-anchor="start">SUSPICIOUS → notification</text>
+<text x="707.0" y="305.0" font-size="14.4" font-weight="normal" fill="#1c2430" text-anchor="start">nothing written to disk</text>
+<rect x="692" y="332" width="238" height="82" rx="11" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="707.0" y="358.0" font-size="16.0" font-weight="700" fill="#2e7d32" text-anchor="start">UI: ProtectionCard</text>
+<text x="707.0" y="379.0" font-size="14.4" font-weight="normal" fill="#1c2430" text-anchor="start">score, level, concept labels</text>
+<text x="707.0" y="399.0" font-size="14.4" font-weight="normal" fill="#1c2430" text-anchor="start">no transcript text shown</text>
+<rect x="692" y="436" width="238" height="102" rx="11" fill="#f4f6f9" stroke="#5b6573" stroke-width="2"/>
+<text x="707.0" y="462.0" font-size="17.5" font-weight="700" fill="#5b6573" text-anchor="start">Debug tools</text>
+<text x="707.0" y="483.0" font-size="14.0" font-weight="normal" fill="#1c2430" text-anchor="start">debuggable builds only:</text>
+<text x="707.0" y="503.0" font-size="14.0" font-weight="normal" fill="#1c2430" text-anchor="start">fake text, self-test, parity</text>
+<text x="707.0" y="523.0" font-size="14.0" font-weight="normal" fill="#1c2430" text-anchor="start">RuleDebug · save 60 s clip</text>
+<line x1="811.0" y1="186.0" x2="811.0" y2="198.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="811.0" y1="320.0" x2="811.0" y2="332.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M 638.0 477.0 L 666.0 477.0 L 666.0 134.0 L 690.0 134.0" fill="none" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="30" y="612" width="900" height="84" rx="9" fill="#eef4fb" stroke="#b9cde4" stroke-width="1.5"/>
+<text x="46.0" y="637.0" font-size="13.4" font-weight="normal" fill="#1c2430" text-anchor="start">Assets: rules.json (77 rules + 66-entry Roman token map) · test_vectors.json (debug only, 50 vectors)</text>
+<text x="46.0" y="658.0" font-size="13.4" font-weight="normal" fill="#1c2430" text-anchor="start">Model: /sdcard/Android/data/com.example.voxtrap/files/ggml-small-q5_1.bin (read-only input to whisper.cpp)</text>
+<text x="46.0" y="679.0" font-size="13.4" font-weight="normal" fill="#1c2430" text-anchor="start">Policy: no INTERNET · no audio/transcript on disk · transcript text only when debuggable · allowBackup=false</text>
+</svg>

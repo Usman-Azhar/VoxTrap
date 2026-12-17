@@ -76,7 +76,7 @@ Java_com_example_voxtrap_WhisperLib_freeContext(
     }
 }
 
-// String transcribe(long ptr, float[] samples, String lang, int nThreads, String prompt)
+// String transcribe(long ptr, float[] samples, String lang, int nThreads, String prompt, int audioCtx)
 JNIEXPORT jstring JNICALL
 Java_com_example_voxtrap_WhisperLib_transcribe(
         JNIEnv * env,
@@ -85,7 +85,8 @@ Java_com_example_voxtrap_WhisperLib_transcribe(
         jfloatArray samples,
         jstring lang,
         jint n_threads,
-        jstring prompt) {
+        jstring prompt,
+        jint audio_ctx) {
     try {
         struct whisper_context * ctx = to_context(ptr);
         if (ctx == nullptr || samples == nullptr) {
@@ -116,6 +117,10 @@ Java_com_example_voxtrap_WhisperLib_transcribe(
         params.n_threads        = n_threads > 0 ? n_threads : 1;
         params.language         = lang_text.empty() ? nullptr : lang_text.c_str();
         params.initial_prompt   = prompt_text.empty() ? nullptr : prompt_text.c_str();
+        // Smaller encoder context for short chunks; 0 keeps whisper's default.
+        if (audio_ctx > 0) {
+            params.audio_ctx = audio_ctx;
+        }
 
         const int rc = whisper_full(ctx, params, audio, n_samples);
         env->ReleaseFloatArrayElements(samples, audio, JNI_ABORT);

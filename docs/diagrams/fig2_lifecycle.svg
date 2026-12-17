@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 449" width="960" height="449" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="960" height="449" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6573"/></marker></defs>
+<text x="30.0" y="27.0" font-size="18" font-weight="700" fill="#1f3a5f" text-anchor="start">Lifecycle of one incoming call (time flows top to bottom; not to scale)</text>
+<rect x="30" y="40" width="900" height="60" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<circle cx="58" cy="70" r="17" fill="#2f6fb3"/>
+<text x="58.0" y="76.5" font-size="18.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="92.0" y="62.0" font-size="16.8" font-weight="700" fill="#1f3a5f" text-anchor="start">RINGING</text>
+<text x="92.0" y="80.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">ScamScreeningService logs the incoming ring and always allows the call. CallStateMonitor reports RINGING;</text>
+<text x="92.0" y="95.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">ModelKeeper starts loading the model in the background.</text>
+<line x1="480.0" y1="101.0" x2="480.0" y2="108.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="30" y="108" width="900" height="60" rx="11" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="58" cy="138" r="17" fill="#2e7d32"/>
+<text x="58.0" y="144.5" font-size="18.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="92.0" y="130.0" font-size="16.8" font-weight="700" fill="#2e7d32" text-anchor="start">OFFHOOK (answered)</text>
+<text x="92.0" y="148.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">GateRecorder in the accessibility service starts at answer (AT_ANSWER): VOICE_RECOGNITION, 16 kHz mono PCM16,</text>
+<text x="92.0" y="163.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">0.5 s blocks, RAM only. CallSession records the answer time.</text>
+<line x1="480.0" y1="169.0" x2="480.0" y2="176.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="30" y="176" width="900" height="60" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<circle cx="58" cy="206" r="17" fill="#2f6fb3"/>
+<text x="58.0" y="212.5" font-size="18.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="92.0" y="198.0" font-size="16.8" font-weight="700" fill="#1f3a5f" text-anchor="start">First chunk at 6 s, then every 5 s</text>
+<text x="92.0" y="216.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">6 s chunks with 1 s overlap; quiet chunks (&lt;0.006 maxBlockRms) are skipped; queue holds 2 (oldest dropped). One</text>
+<text x="92.0" y="231.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">worker runs whisper.cpp (ur, 4 threads); bad text is rejected.</text>
+<line x1="480.0" y1="237.0" x2="480.0" y2="244.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="30" y="244" width="900" height="60" rx="11" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2"/>
+<circle cx="58" cy="274" r="17" fill="#2f6fb3"/>
+<text x="58.0" y="280.5" font-size="18.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="92.0" y="266.0" font-size="16.8" font-weight="700" fill="#1f3a5f" text-anchor="start">Scoring after each accepted chunk</text>
+<text x="92.0" y="284.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">Last 5 accepted texts (≈30 s) are joined, normalized and scored by 77 rules. Per-concept sums capped +4 /</text>
+<text x="92.0" y="299.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">floored −4; total gives SAFE (&lt;2), SUSPICIOUS (2–3) or SCAM (≥4).</text>
+<line x1="480.0" y1="305.0" x2="480.0" y2="312.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="30" y="312" width="900" height="60" rx="11" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+<circle cx="58" cy="342" r="17" fill="#b3261e"/>
+<text x="58.0" y="348.5" font-size="18.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="92.0" y="334.0" font-size="16.8" font-weight="700" fill="#b3261e" text-anchor="start">Action (at most once per call)</text>
+<text x="92.0" y="352.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">SCAM while OFFHOOK and auto-cut ON (not yet cut): CallCutter.endCall() via TelecomManager + notification.</text>
+<text x="92.0" y="367.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">SUSPICIOUS: one warning notification, no cut.</text>
+<line x1="480.0" y1="373.0" x2="480.0" y2="380.0" stroke="#5b6573" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="30" y="380" width="900" height="60" rx="11" fill="#f4f6f9" stroke="#5b6573" stroke-width="2"/>
+<circle cx="58" cy="410" r="17" fill="#5b6573"/>
+<text x="58.0" y="416.5" font-size="18.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="92.0" y="402.0" font-size="16.8" font-weight="700" fill="#5b6573" text-anchor="start">IDLE (call ended)</text>
+<text x="92.0" y="420.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">Call length logged; reset() clears window, queue and once-per-call flags (stale STT dropped). GateRecorder wipes</text>
+<text x="92.0" y="435.0" font-size="14.2" font-weight="normal" fill="#1c2430" text-anchor="start">its RAM buffer, reports GATE; model is freed 60 s after idle.</text>
+</svg>

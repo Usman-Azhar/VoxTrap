@@ -84,6 +84,8 @@ class MicGateService : Service() {
         monitor?.stop()
         monitor = CallStateMonitor(this) { state ->
             CallSession.update(state)
+            // Same model handling and diagnostics as the accessibility service.
+            ModelKeeper.onCallState(applicationContext, state)
             newRecorder.onCallState(state)
         }
         monitor?.start()

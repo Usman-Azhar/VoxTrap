@@ -56,6 +56,16 @@ object CallSession {
                     EventLog.add("STATE", "call length: $seconds s")
                 }
                 answeredAtMillis = 0
+
+                // Remember one line about the call that just ended.
+                // No transcript text and no phone number.
+                val cutScore = PipelineState.cutScoreThisCall
+                if (cutScore > 0) {
+                    PipelineState.lastCallLine = "Last call: CUT (scam score $cutScore)"
+                } else {
+                    PipelineState.lastCallLine =
+                        "Last call: ${PipelineState.level.name} (score ${PipelineState.score})"
+                }
             }
 
             CallStateMonitor.State.RINGING -> Unit
