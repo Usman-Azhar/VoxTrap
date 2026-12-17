@@ -115,9 +115,14 @@ class MainActivity : ComponentActivity() {
     /** Start the mic gate service. The activity monitor stops, the service takes over. */
     private fun startProtection(source: String, mode: String) {
         // The gate needs the accessibility service (test build only). Do not record without it.
-        if (!AccessibilityStatus.isEnabled(this)) {
-            EventLog.add("STATE", "ACCESSIBILITY OFF - enable it first")
-            PipelineState.status = "Accessibility OFF"
+        if (!AccessibilityStatus.isReady(this)) {
+            if (AccessibilityStatus.isEnabled(this)) {
+                EventLog.add("STATE", "ACCESSIBILITY ENABLED BUT NOT CONNECTED - turn it off and on")
+                PipelineState.status = "Accessibility not connected"
+            } else {
+                EventLog.add("STATE", "ACCESSIBILITY OFF - enable it first")
+                PipelineState.status = "Accessibility OFF"
+            }
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             return
         }

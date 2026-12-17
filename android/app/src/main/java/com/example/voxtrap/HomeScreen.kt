@@ -63,6 +63,7 @@ fun HomeScreen(
     // Re-read these every time "tick" changes (onResume, dialog closed).
     val missing = remember(tick) { missingPermissions(context) }
     val accessibilityEnabled = remember(tick) { AccessibilityStatus.isEnabled(context) }
+    val accessibilityReady = remember(tick) { AccessibilityStatus.isReady(context) }
     val modelPresent = remember(tick) {
         val dir = context.getExternalFilesDir(null)
         dir != null && File(dir, LivePipeline.modelFile).isFile
@@ -115,7 +116,11 @@ fun HomeScreen(
         missing.isNotEmpty() ->
             "Grant app permissions: " +
                 missing.joinToString(", ") { it.substringAfter("android.permission.") }
-        !accessibilityEnabled -> "Turn on the VoxTrap call listener"
+        !accessibilityReady -> if (accessibilityEnabled) {
+            "Accessibility is on but not connected. Turn it off and on again."
+        } else {
+            "Turn on the VoxTrap call listener"
+        }
         !modelPresent -> "Add the speech model ${LivePipeline.modelFile}"
         else -> null
     }
@@ -123,7 +128,7 @@ fun HomeScreen(
     val fixFirstMissing: () -> Unit = {
         when {
             missing.isNotEmpty() -> askForMissingPermissions()
-            !accessibilityEnabled ->
+            !accessibilityReady ->
                 openSettings(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             !modelPresent -> showModelHint()
         }
@@ -242,8 +247,12 @@ fun HomeScreen(
                     onFix = { askForMissingPermissions() }
                 )
                 SetupRow(
-                    ok = accessibilityEnabled,
-                    title = "Accessibility: VoxTrap call listener",
+                    ok = accessibilityReady,
+                    title = if (accessibilityEnabled && !accessibilityReady) {
+                        "Accessibility: enabled but not connected — turn it off and on again"
+                    } else {
+                        "Accessibility: VoxTrap call listener"
+                    },
                     onFix = {
                         EventLog.add("ACC", "opening accessibility settings")
                         openSettings(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
