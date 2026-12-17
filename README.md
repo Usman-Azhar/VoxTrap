@@ -2,7 +2,7 @@
 
 VoxTrap is an Android app that listens to calls on-device, converts Urdu speech to
 text, and detects OTP and payment scam calls. It scores the transcript with rules,
-warns on suspicious calls, and ends the call when it detects a scam. Nothing leaves
+warns on suspicious calls and ends the call when it detects a scam. Nothing leaves
 the phone: the app has no `INTERNET` permission and no networking code.
 
 Full write-up: `docs/VoxTrap_Final_Documentation.pdf` (Markdown version alongside it).
