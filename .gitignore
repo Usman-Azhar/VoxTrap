@@ -1,5 +1,4 @@
 data/
-/whisper/
 *.wav
 *.bin
 *.exe
@@ -7,7 +6,6 @@ data/
 *.zip
 __pycache__/
 .venv/
-whisper.cpp/
 build/
 .idea/
 android/.gradle/
